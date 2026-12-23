@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1d3a">
+  <title>Joyeux Noël !</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Falling snow, drawn by js/main.js -->
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main id="app">
+    <!-- STEP 1: the card, one paragraph at a time -->
+    <section id="card" class="card">
+      <div class="card-deco" aria-hidden="true">🎄</div>
+      <h1 class="title">Joyeux Noël<span id="recipient"></span>&nbsp;!</h1>
+      <p id="message" class="message" aria-live="polite"></p>
+      <div id="progress" class="progress" aria-hidden="true"></div>
+      <button id="next-btn" class="btn" type="button">Suivant</button>
+    </section>
+
+    <!-- STEP 2: the present reveal -->
+    <section id="reveal" class="reveal" hidden>
+      <h2 id="reveal-hint" class="reveal-hint">Appuie sur le cadeau !</h2>
+
+      <button id="gift" class="gift" type="button" aria-label="Ouvrir le cadeau">
+        <span class="gift-lid"></span>
+        <span class="gift-box"></span>
+      </button>
+
+      <div id="present" class="present" hidden>
+        <div id="present-emoji" class="present-emoji"></div>
+        <h2 id="present-title" class="present-title"></h2>
+        <p id="present-description" class="present-description"></p>
+
+        <!-- STEP 3: countdown to the new year -->
+        <div class="countdown-wrap">
+          <p id="countdown-title" class="countdown-title"></p>
+          <div id="countdown" class="countdown">
+            <div><span data-unit="days">0</span><small>jours</small></div>
+            <div><span data-unit="hours">0</span><small>heures</small></div>
+            <div><span data-unit="minutes">0</span><small>min</small></div>
+            <div><span data-unit="seconds">0</span><small>sec</small></div>
+          </div>
+        </div>
+
+        <button id="restart-btn" class="btn btn-restart" type="button"></button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fireworks, sparks & confetti, drawn by js/fx.js -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <script src="js/config.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

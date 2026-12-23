@@ -1,0 +1,391 @@
+/* =============================================================
+   E-CHRISTMAS CARD: styles (mobile first)
+   ============================================================= */
+
+:root {
+  --night: #0b1d3a;
+  --night-2: #1b3b6f;
+  --red: #e63946;
+  --red-dark: #b5172a;
+  --gold: #ffd166;
+  --green: #06d6a0;
+  --paper: #fffaf0;
+  --ink: #2b2d42;
+  --radius: 20px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(ellipse at top, var(--night-2), var(--night) 70%);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#snow, #fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+#fx { z-index: 40; }
+
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+}
+
+/* ---------- Card ---------- */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  border: 6px solid var(--red);
+  box-shadow: 0 0 0 6px var(--gold), 0 20px 60px rgba(0, 0, 0, 0.5);
+  padding: 2.5rem 1.5rem 1.5rem;
+  text-align: center;
+  animation: card-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-deco {
+  position: absolute;
+  top: -2.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3.5rem;
+  animation: bob 2s ease-in-out infinite;
+}
+
+.title {
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+  color: var(--red);
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 0 var(--gold);
+}
+
+.message {
+  font-size: clamp(1.05rem, 4.5vw, 1.25rem);
+  line-height: 1.6;
+  min-height: 7em;
+  margin-bottom: 1.25rem;
+}
+
+.word { display: inline-block; white-space: nowrap; }
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.progress {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.progress span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ddd;
+  transition: background 0.3s, transform 0.3s;
+}
+.progress span.on { background: var(--red); transform: scale(1.2); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  background: var(--red);
+  border: none;
+  border-radius: 999px;
+  padding: 0.9rem 2rem;
+  min-height: 48px; /* comfortable tap target */
+  box-shadow: 0 6px 0 var(--red-dark);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--red-dark); }
+.btn-restart { margin-top: 1.5rem; background: var(--gold); color: var(--ink); box-shadow: 0 6px 0 #d9a93f; }
+.btn-reveal { background: var(--green); box-shadow: 0 6px 0 #04a57b; animation: pulse 1s infinite; }
+
+/* ---------- Reveal ---------- */
+.reveal { text-align: center; color: #fff; width: 100%; max-width: 460px; }
+
+.reveal-hint {
+  font-size: clamp(1.5rem, 7vw, 2rem);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 12px var(--gold);
+}
+
+.gift {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  margin: 2rem auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: block;
+  animation: bob-gift 1.5s ease-in-out infinite;
+}
+.gift-box, .gift-lid { position: absolute; display: block; border-radius: 8px; }
+.gift-box {
+  bottom: 0; left: 0;
+  width: 100%; height: 72%;
+  background: var(--red);
+}
+.gift-lid {
+  top: 14%; left: -6%;
+  width: 112%; height: 22%;
+  background: var(--red-dark);
+  z-index: 2;
+  transition: transform 0.8s cubic-bezier(0.5, -0.5, 0.5, 1.5), opacity 0.8s;
+}
+/* ribbons */
+.gift-box::before, .gift-lid::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 0;
+  transform: translateX(-50%);
+  width: 22%; height: 100%;
+  background: var(--gold);
+}
+.gift-lid::after {
+  content: "🎀";
+  position: absolute;
+  left: 50%; bottom: 70%;
+  transform: translateX(-50%);
+  font-size: 3.5rem;
+}
+.gift.open .gift-lid { transform: translateY(-260px) rotate(-40deg); opacity: 0; }
+
+.present {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  animation: card-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.present-emoji { font-size: 5rem; animation: spin-in 1s ease-out; }
+.present-img {
+  display: block;
+  width: min(100%, 260px);
+  height: auto;
+  margin: 0 auto;
+  padding: 0.75rem;
+  background: #fff;
+  border-radius: 16px;
+  border: 4px solid var(--gold);
+  box-shadow: 0 0 30px rgba(255, 209, 102, 0.6);
+  animation: glow 2s ease-in-out infinite;
+}
+.present-title { font-size: clamp(1.5rem, 7vw, 2rem); color: var(--gold); margin: 0.5rem 0; }
+.present-description { line-height: 1.5; margin-bottom: 1.5rem; }
+
+/* ---------- Countdown ---------- */
+.countdown-title { font-weight: 700; margin-bottom: 0.75rem; }
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.countdown div {
+  background: var(--paper);
+  color: var(--red);
+  border-radius: 12px;
+  padding: 0.6rem 0.2rem;
+}
+.countdown span { display: block; font-size: clamp(1.4rem, 7vw, 2rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+.countdown small { font-size: 0.75rem; color: var(--ink); text-transform: uppercase; }
+.new-year { grid-column: 1 / -1; font-size: 2rem; font-weight: 800; color: var(--gold); animation: pulse 0.6s infinite; }
+
+/* ---------- Particles ---------- */
+.burst {
+  position: fixed;
+  z-index: 50;
+  font-size: 1.6rem;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: burst 1s ease-out forwards;
+}
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #fff;
+  pointer-events: none;
+  animation: flash 0.5s ease-out forwards;
+}
+
+.emoji-drop {
+  position: fixed;
+  top: -3rem;
+  z-index: 45;
+  pointer-events: none;
+  animation: emoji-fall linear forwards;
+}
+.sleigh {
+  position: fixed;
+  left: 0;
+  z-index: 45;
+  font-size: clamp(2.2rem, 10vw, 3.5rem);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: fly 3s linear forwards;
+}
+.banner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 70;
+  width: 100vw;
+  text-align: center;
+  font-size: clamp(2.5rem, 14vw, 6rem);
+  font-weight: 900;
+  color: var(--gold);
+  -webkit-text-stroke: 2px var(--red);
+  text-shadow: 0 0 20px var(--red), 0 0 40px var(--gold);
+  pointer-events: none;
+  animation: slam 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ---------- The "ridiculous" page ---------- */
+.ridiculous .card:not(.tornado) { animation: party-border 0.6s linear infinite; }
+.ridiculous .card-deco { animation: spin-deco 0.8s linear infinite; }
+.ridiculous .title { animation: disco 1s linear infinite; }
+.ridiculous .message .letter,
+.message.rainbow .letter {
+  animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+             wave 0.8s ease-in-out infinite,
+             rainbow 1.2s linear infinite;
+}
+
+/* ---------- Effect classes (toggled from JS) ---------- */
+.tornado { animation: tornado 1.2s cubic-bezier(0.5, 0, 0.5, 1); }
+.upside { animation: upside 1.6s ease-in-out; }
+.zoom { animation: zoom 0.7s; }
+.shake { animation: shake 0.6s; }
+.flip { animation: flip 0.9s ease-in-out; }
+.boing { animation: boing 0.8s; }
+.disco { animation: disco 1.5s linear; }
+.wiggle { animation: wiggle 0.6s !important; }
+.leaving { animation: leave 0.6s ease-in forwards; }
+
+/* ---------- Keyframes ---------- */
+@keyframes pop {
+  from { opacity: 0; transform: translateY(1em) scale(0.3) rotate(-30deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes card-in {
+  from { opacity: 0; transform: scale(0.5) rotate(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -8px); }
+}
+@keyframes bob-gift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse { 50% { transform: scale(1.06); } }
+@keyframes shake {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-12px, 6px) rotate(-2deg); }
+  40% { transform: translate(10px, -8px) rotate(2deg); }
+  60% { transform: translate(-8px, 4px) rotate(-1deg); }
+  80% { transform: translate(6px, -2px) rotate(1deg); }
+}
+@keyframes flip { to { transform: rotateY(360deg); } }
+@keyframes boing {
+  30% { transform: scale(1.25, 0.75); }
+  50% { transform: scale(0.85, 1.15); }
+  70% { transform: scale(1.05, 0.95); }
+}
+@keyframes disco { to { filter: hue-rotate(360deg) saturate(3); } }
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-15deg) scale(1.1); }
+  75% { transform: rotate(15deg) scale(1.1); }
+}
+@keyframes leave { to { opacity: 0; transform: scale(0.2) rotate(720deg); } }
+@keyframes spin-in { from { transform: scale(0) rotate(-720deg); } }
+@keyframes burst {
+  to {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes emoji-fall {
+  to { transform: translateY(calc(100vh + 6rem)) rotate(var(--spin)); }
+}
+@keyframes fly {
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-110%); }
+}
+@keyframes slam {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(5) rotate(-20deg); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-6deg); }
+  30%, 70% { transform: translate(-50%, -50%) scale(1.1) rotate(4deg); }
+  50% { transform: translate(-50%, -50%) scale(0.95) rotate(-4deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(10deg); }
+}
+@keyframes tornado {
+  50% { transform: scale(0.4) rotate(540deg); }
+  to { transform: rotate(1080deg); }
+}
+@keyframes upside {
+  30%, 70% { transform: rotate(180deg); }
+}
+@keyframes zoom {
+  30% { transform: scale(1.25); }
+  60% { transform: scale(0.9); }
+}
+@keyframes wave {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-6px) rotate(-8deg); }
+  75% { transform: translateY(4px) rotate(8deg); }
+}
+@keyframes rainbow {
+  0% { color: #e63946; } 20% { color: #ff9f1c; } 40% { color: #06d6a0; }
+  60% { color: #4cc9f0; } 80% { color: #b5179e; } 100% { color: #e63946; }
+}
+@keyframes party-border {
+  0%   { border-color: var(--red);   box-shadow: 0 0 0 6px var(--gold),  0 0 50px var(--red); }
+  33%  { border-color: var(--green); box-shadow: 0 0 0 6px var(--red),   0 0 50px var(--green); }
+  66%  { border-color: var(--gold);  box-shadow: 0 0 0 6px var(--green), 0 0 50px var(--gold); }
+  100% { border-color: var(--red);   box-shadow: 0 0 0 6px var(--gold),  0 0 50px var(--red); }
+}
+@keyframes spin-deco {
+  from { transform: translateX(-50%) rotate(0) scale(1.2); }
+  to { transform: translateX(-50%) rotate(360deg) scale(1.2); }
+}
+@keyframes glow {
+  50% { box-shadow: 0 0 50px rgba(255, 209, 102, 0.95); transform: scale(1.03); }
+}
+@keyframes flash { from { opacity: 0.9; } to { opacity: 0; } }
+
+/* ---------- Bigger screens ---------- */
+@media (min-width: 768px) {
+  .card { padding: 3rem 2.5rem 2rem; }
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
