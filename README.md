@@ -1,4 +1,4 @@
-# 🎄 E-Christmas Card
+# 🎄 E-Christmas gift
 
 A ridiculous, over-animated Christmas card. Plain HTML, CSS and JS, no build step.
 
